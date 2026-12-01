@@ -1,0 +1,9 @@
+.utility-button, .ops-nav-link {
+  @apply inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-off-white hover:bg-light-gray text-deep-navy border border-light-gray font-label text-label-sm;
+}
+.ops-nav-link {
+  @apply gap-gutter-sm py-2.5 bg-transparent border-transparent text-light-gray text-label-lg whitespace-nowrap transition-colors;
+}
+.ops-nav-link:hover {
+  @apply bg-navy-medium text-white;
+}

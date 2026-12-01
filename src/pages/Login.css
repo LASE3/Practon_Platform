@@ -1,0 +1,57 @@
+
+:root {
+  --gradient-practon: linear-gradient(90deg, #FA6428 0%, #FC592D 50%, #FD3846 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+}
+
+html[dir="rtl"] body {
+  font-family: 'IBM Plex Sans Arabic', Inter, sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.practon-gradient-bar {
+  background: var(--gradient-practon);
+}
+
+.practon-btn-primary {
+  background-color: #FA6428;
+  background-image: var(--gradient-practon);
+  color: #fff;
+}
+
+.practon-btn-primary:hover:not(:disabled) {
+  filter: brightness(.95);
+}
+
+.practon-card-shadow {
+  box-shadow: 0 12px 32px -12px rgba(15, 22, 50, .08);
+}
+
+.animate-spin-fast {
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
