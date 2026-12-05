@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
     const type = response.headers.get('content-type') || '';
     const data = type.includes('application/json') ? await response.json() : await response.text();
     if (!response.ok) {
-      const error = new Error(data?.error || data || `Request failed (${response.status})`);
+      const error = new Error(data?.message || data?.error || (typeof data === 'string' ? data : `Request failed (${response.status})`));
       error.status = response.status;
       throw error;
     }
@@ -24,8 +24,9 @@ export function AuthProvider({ children }) {
   const refreshSession = useCallback(async () => {
     try {
       const result = await apiFetch('/api/auth/me');
-      setUser(result.user || null);
-      return result.user || null;
+      const currentUser = result?.user ? result.user : result;
+      setUser(currentUser || null);
+      return currentUser || null;
     } catch {
       setUser(null);
       return null;
@@ -38,8 +39,9 @@ export function AuthProvider({ children }) {
 
   const signIn = useCallback(async credentials => {
     const result = await apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify(credentials) });
-    setUser(result.user);
-    return result.user;
+    const loggedUser = { ...result.user, mustChangePassword: result.mustChangePassword };
+    setUser(loggedUser);
+    return loggedUser;
   }, [apiFetch]);
 
   const signOut = useCallback(async () => {
